@@ -1,36 +1,133 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Bulk Email Sender
 
-## Getting Started
+A web application to send bulk emails to contacts from an Excel file using Resend API.
 
-First, run the development server:
+## Features
+
+- 📤 Upload Excel files with email addresses
+- ✉️ Compose emails with subject and body
+- 🎨 Support for both plain text and HTML content
+- 📧 Send to all emails with company Outlook (hr@novetum.com)
+- ✅ Real-time feedback on send status
+
+## Prerequisites
+
+- Node.js 18+
+- Resend API Key (get from [resend.com](https://resend.com))
+
+## Setup
+
+### Option 1: Docker (Recommended - Single Command)
+
+#### 1. Add your Resend API Key
+
+Edit `.env.local`:
+```bash
+RESEND_API_KEY=your_actual_resend_api_key_here
+```
+
+#### 2. Start with Docker Compose
+
+```bash
+docker-compose up
+```
+
+That's it! Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+**Stop the app:**
+```bash
+docker-compose down
+```
+
+---
+
+### Option 2: Local Development
+
+#### 1. Add your Resend API Key
+
+Edit `.env.local`:
+```bash
+RESEND_API_KEY=your_actual_resend_api_key_here
+```
+
+#### 2. Install Dependencies
+
+```bash
+npm install
+```
+
+#### 3. Run Development Server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. **Upload Excel File**: Drag and drop or click to upload an Excel file containing email addresses
+2. **Enter Subject**: Type your email subject
+3. **Compose Body**: Enter your email content
+4. **Choose Format**:
+   - Uncheck "HTML Format" for plain text emails
+   - Check "HTML Format" for HTML formatted emails
+5. **Send**: Click "Send Emails" button
 
-## Learn More
+## Excel File Format
 
-To learn more about Next.js, take a look at the following resources:
+Your Excel file can have email addresses in any column. The app will automatically extract all valid email addresses (cells containing @).
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Example:
+```
+Email Addresses
+john@example.com
+jane@example.com
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Or multiple columns:
+```
+Name          Email
+John Doe      john@example.com
+Jane Smith    jane@example.com
+```
 
-## Deploy on Vercel
+## HTML Email Format
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+When "HTML Format" is checked, you can use HTML tags:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```html
+<h1>Welcome!</h1>
+<p>This is a <strong>bold</strong> email.</p>
+<a href="https://example.com">Click here</a>
+```
+
+## Build for Production
+
+### Docker Production Build
+
+```bash
+docker-compose -f docker-compose.yml up -d
+```
+
+### Local Build
+
+```bash
+npm run build
+npm start
+```
+
+## Notes
+
+- Emails are sent from `hr@novetum.com`
+- The app adds a small delay between emails to avoid rate limiting
+- Check the Resend dashboard for email delivery status
+- Failed emails will be reported with specific error messages
+
+## Troubleshooting
+
+**"Error reading file"**: Make sure your Excel file is in .xlsx or .xls format
+
+**"RESEND_API_KEY is not set"**: Verify your `.env.local` file contains the API key
+
+**Emails not sending**: Check your Resend API key is valid and has sufficient credits

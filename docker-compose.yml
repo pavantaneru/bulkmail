@@ -1,0 +1,10 @@
+services:
+  bulk-email-sender:
+    build: .
+    ports:
+      - "3000:3000"
+    env_file: .env.local
+    volumes:
+      - .:/app
+      - /app/node_modules
+    restart: unless-stopped
